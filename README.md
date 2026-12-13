@@ -226,7 +226,11 @@ Bugs found during development and how each was fixed: **[docs/DEVELOPMENT_LOG.md
 |---|---|---|
 | <img src="docs/screenshots/mobile-dashboard.png" width="240" alt="Mobile dashboard"> | <img src="docs/screenshots/mobile-menu.png" width="240" alt="Mobile menu"> | <img src="docs/screenshots/mobile-group.png" width="240" alt="Mobile group"> |
 
-More: [expenses list](docs/screenshots/expenses.png) · [settle confirmation](docs/screenshots/settle-confirm.png) · [portfolio profile](docs/screenshots/portfolio-profile.png) · [register validation](docs/screenshots/register-validation.png)
+| Expenses list | Settle-up confirmation |
+|---|---|
+| ![Expenses list](docs/screenshots/expenses.png) | ![Settle confirmation](docs/screenshots/settle-confirm.png) |
+| **Portfolio profile** | **Register form validation** |
+| ![Portfolio profile](docs/screenshots/portfolio-profile.png) | ![Register validation](docs/screenshots/register-validation.png) |
 
 **Demo video:** [watch in the browser](https://jaibalaji-e.github.io/OneDesk/docs/demo.mp4) (file: [docs/demo.mp4](docs/demo.mp4); recorded from the running app with an automated Playwright walkthrough).
 
@@ -247,6 +251,14 @@ Every AI suggestion was checked by reading the diff, running the test suites (12
 | 2 | **Understand the expense-splitting logic** | Read 3 files and explained integer paise, leftover-paise splitting, settlements and the greedy settle-up algorithm | Checked line numbers, wiring and examples against the code and tests | Caught one overclaim: greedy gives ≤ n−1 payments, not a guaranteed minimum |
 | 3 | **Generate a unit test** for `splitEqually` | Wrote a test in the file's style, asked approval before editing, ran it | Read the diff before allowing; reran tests; mutation check (34 → 35 fails) | Test kept in `splits.test.js` |
 | 4 | **Review `errorHandler.js`** for errors that fall through to 500 | Listed candidate error types | Checked each claim: 2 valid, 2 wrong, 2 not applicable | Added 503 for database outages and 401 for `NotBeforeError`, plus 2 regression tests |
+
+#### Code0 screenshots
+
+| Git Tree: commit history (task 1) | Provider error before switching to OpenRouter |
+|---|---|
+| ![Code0 Git Tree](docs/code0/1-git-tree.png) | ![Code0 provider error](docs/code0/2-provider-error.png) |
+| **Diff approval before writing the test (task 3)** | **Code0 running the tests: 21 passed (task 3)** |
+| ![Code0 diff approval](docs/code0/3-test-diff-approval.png) | ![Code0 test result](docs/code0/4-test-result.png) |
 
 Full write-up with prompts, screenshots and the claim-by-claim review: **[docs/CODE0_LOG.md](docs/CODE0_LOG.md)**
 
