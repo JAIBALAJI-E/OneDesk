@@ -22,7 +22,8 @@ async function startDemo() {
     console.log('Starting an in-memory MongoDB for the demo (first run downloads it, please wait)...');
     // eslint-disable-next-line global-require
     const { MongoMemoryServer } = require('mongodb-memory-server');
-    memoryServer = await MongoMemoryServer.create();
+    // A small WiredTiger cache keeps memory low enough for free hosting tiers.
+    memoryServer = await MongoMemoryServer.create({ instance: { args: ['--wiredTigerCacheSizeGB', '0.1'] } });
     uri = memoryServer.getUri('onedesk-demo');
   }
 
@@ -30,8 +31,9 @@ async function startDemo() {
   await seedDemoData();
 
   const server = createApp().listen(env.port, () => {
+    const appUrl = env.serveClient ? `http://localhost:${env.port}` : 'http://localhost:5173';
     console.log(`\nOneDesk demo API on http://localhost:${env.port}`);
-    console.log('Open http://localhost:5173 and log in with demo@onedesk.dev / demo1234\n');
+    console.log(`Open ${appUrl} and log in with demo@onedesk.dev / demo1234\n`);
   });
 
   const shutdown = () => {
