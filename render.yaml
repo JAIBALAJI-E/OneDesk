@@ -1,0 +1,22 @@
+# One-click hosting on Render (free tier): https://render.com/deploy?repo=https://github.com/JAIBALAJI-E/OneDesk
+# Runs the live demo: Express serves the API and the built React app on one URL,
+# backed by an in-memory MongoDB seeded with demo data (resets when the service restarts).
+services:
+  - type: web
+    name: onedesk
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm run start:hosted
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
