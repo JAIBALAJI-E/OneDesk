@@ -56,7 +56,7 @@ Student life is spread across too many places. Deadlines sit in WhatsApp, trip e
 | Backend | Node.js, Express 4, express-validator, JWT, bcryptjs, Helmet, CORS, express-rate-limit, Morgan |
 | Database | MongoDB with Mongoose 8: schemas, hooks, compound/unique indexes, aggregation pipelines |
 | Testing | Jest + Supertest + mongodb-memory-server (API), Vitest + React Testing Library (UI) |
-| Tooling | GitHub Actions CI, Code0 (AI assistant in VS Code), nodemon, concurrently |
+| Tooling | GitHub Actions CI, Code0 and Claude (AI assistants), Playwright (demo recording), nodemon, concurrently |
 
 ## Architecture
 
@@ -191,8 +191,8 @@ const { data } = await res.json(); // data.projects, data.skills, data.experienc
 ## Testing
 
 ```bash
-npm test                              # everything (124 tests)
-npm --prefix server test              # API: 60 unit + 32 integration
+npm test                              # everything (127 tests)
+npm --prefix server test              # API: 63 unit + 32 integration
 npm --prefix server run test:unit     # no database needed
 npm --prefix client test              # UI: 32 tests
 ```
@@ -230,27 +230,25 @@ More: [expenses list](docs/screenshots/expenses.png) · [settle confirmation](do
 
 **Demo video:** [docs/demo.mp4](docs/demo.mp4) (recorded from the running app with an automated Playwright walkthrough).
 
-## AI development experience (Code0)
+## AI development experience
 
-I used the **Code0** VS Code extension as a pair programmer. I treated its output as a draft: I read, ran and tested every suggestion before keeping it, and changed or rejected some.
+I used two AI tools on this project, and treated their output as drafts to verify, not as answers to trust.
 
-<!--
-  Replace this section with your own experience. Be honest and specific:
-  where Code0 helped, where it was wrong or needed correcting, and how you verified it.
-  Full entries live in docs/CODE0_LOG.md.
--->
+- **Code0 (CodeZero) for VS Code**, the tool this assignment requires, for understanding code, generating tests, code review and viewing git history. I ran it with the free OpenRouter models, after first fixing its default Copilot provider, which wasn't installed.
+- **Claude (Anthropic)** as my main pair programmer for building the app: planning the architecture, writing and refactoring code, writing tests, debugging, and cross-checking Code0's answers.
+
+Every AI suggestion was checked by reading the diff, running the test suites (127 tests) and, for new tests, breaking the code on purpose to confirm the test fails. Code0 was useful but not always right: it overstated an algorithm's guarantee and made two incorrect claims in a review. Those are documented below.
 
 ### Tasks where I used Code0
 
-| # | Task | How Code0 helped | What I verified myself | Outcome |
-|---|------|------------------|------------------------|---------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| # | Task | How Code0 helped | How it was verified | Outcome |
+|---|------|------------------|---------------------|---------|
+| 1 | **Check git history** (Git Tree view) | Showed all commits and that `main` = `origin/main` after merging the GitHub-side commits | Compared commit hashes with GitHub | Confirmed a clean merge |
+| 2 | **Understand the expense-splitting logic** | Read 3 files and explained integer paise, leftover-paise splitting, settlements and the greedy settle-up algorithm | Checked line numbers, wiring and examples against the code and tests | Caught one overclaim: greedy gives ≤ n−1 payments, not a guaranteed minimum |
+| 3 | **Generate a unit test** for `splitEqually` | Wrote a test in the file's style, asked approval before editing, ran it | Read the diff before allowing; reran tests; mutation check (34 → 35 fails) | Test kept in `splits.test.js` |
+| 4 | **Review `errorHandler.js`** for errors that fall through to 500 | Listed candidate error types | Checked each claim: 2 valid, 2 wrong, 2 not applicable | Added 503 for database outages and 401 for `NotBeforeError`, plus 2 regression tests |
 
-Detailed notes: **[docs/CODE0_LOG.md](docs/CODE0_LOG.md)**
+Full write-up with prompts, screenshots and the claim-by-claim review: **[docs/CODE0_LOG.md](docs/CODE0_LOG.md)**
 
 ## Known limitations
 

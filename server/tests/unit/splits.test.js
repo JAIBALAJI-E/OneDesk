@@ -23,6 +23,14 @@ describe('splitEqually', () => {
     expect(sum(shares)).toBe(1000);
   });
 
+  it('gives a single leftover paise to the first people (100 over 3)', () => {
+    expect(splitEqually(100, ['a', 'b', 'c'])).toEqual([
+      { member: 'a', amount: 34 },
+      { member: 'b', amount: 33 },
+      { member: 'c', amount: 33 },
+    ]);
+  });
+
   it('always sums to the original amount (property check)', () => {
     for (let amount = 1; amount <= 2000; amount += 37) {
       for (let people = 1; people <= 7; people += 1) {

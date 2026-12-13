@@ -4,6 +4,14 @@ const ApiError = require('./ApiError');
 // Internal index fields reported to the client under the field the user typed.
 const FIELD_ALIASES = { nameKey: 'name' };
 
+// MongoDB driver / Mongoose errors that mean "can't reach the database right now".
+const DB_UNAVAILABLE = new Set([
+  'MongoServerSelectionError',
+  'MongoNetworkError',
+  'MongoNetworkTimeoutError',
+  'MongooseServerSelectionError',
+]);
+
 /** 404 for any route that did not match. */
 function notFound(req, _res, next) {
   next(ApiError.notFound(`Route not found: ${req.method} ${req.originalUrl}`));
@@ -55,8 +63,15 @@ function normaliseError(err) {
   if (err.name === 'TokenExpiredError') {
     return ApiError.unauthorized('Session expired, please log in again');
   }
-  if (err.name === 'JsonWebTokenError') {
+  // NotBeforeError: a token used before its `nbf` time. Found in a Code0 review.
+  if (err.name === 'JsonWebTokenError' || err.name === 'NotBeforeError') {
     return ApiError.unauthorized('Invalid authentication token');
+  }
+
+  // Database unreachable (server down, network, timeouts) is temporary, not a bug:
+  // 503 tells the client to retry later. Found in a Code0 review.
+  if (DB_UNAVAILABLE.has(err.name)) {
+    return new ApiError(503, 'Database temporarily unavailable, please try again shortly');
   }
 
   // Anything else is a programming/infra error.

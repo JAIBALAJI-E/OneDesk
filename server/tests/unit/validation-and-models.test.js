@@ -207,6 +207,9 @@ describe('error handler', () => {
     ['ApiError', ApiError.notFound('Nope'), 404, 'Nope'],
     ['CastError', Object.assign(new Error(), { name: 'CastError', path: '_id', value: 'x' }), 400, 'Invalid _id: x'],
     ['expired JWT', Object.assign(new Error(), { name: 'TokenExpiredError' }), 401, 'Session expired, please log in again'],
+    // The two cases below were found in a Code0 review of errorHandler.js.
+    ['not-yet-valid JWT', Object.assign(new Error(), { name: 'NotBeforeError' }), 401, 'Invalid authentication token'],
+    ['database down', Object.assign(new Error('connect ECONNREFUSED'), { name: 'MongoServerSelectionError' }), 503, 'Database temporarily unavailable, please try again shortly'],
     ['unknown', new Error('secret internals'), 500, 'Something went wrong on our side'],
   ])('maps %s', (_l, err, code, message) => {
     const res = handle(err);
