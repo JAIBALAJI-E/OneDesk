@@ -6,7 +6,7 @@ Student life is spread across too many places. Deadlines sit in WhatsApp, trip e
 
 ![OneDesk demo](docs/demo.gif)
 
-▶ **[Watch the full demo video (1 min, MP4)](docs/demo.mp4)**: login, dashboard, study planner, splitting and settling an expense, snippet vault, portfolio and the generated resume.
+▶ **[Watch the full demo video (1 min, plays in the browser)](https://jaibalaji-e.github.io/OneDesk/docs/demo.mp4)**: login, dashboard, study planner, splitting and settling an expense, snippet vault, portfolio and the generated resume.
 
 **Try it in one step:** with only Node.js installed, run `npm run install:all && npm run demo` (or double-click `setup-and-run.bat` on Windows). It starts a temporary in-memory MongoDB with demo data, so there's nothing else to install.
 
@@ -228,7 +228,7 @@ Bugs found during development and how each was fixed: **[docs/DEVELOPMENT_LOG.md
 
 More: [expenses list](docs/screenshots/expenses.png) · [settle confirmation](docs/screenshots/settle-confirm.png) · [portfolio profile](docs/screenshots/portfolio-profile.png) · [register validation](docs/screenshots/register-validation.png)
 
-**Demo video:** [docs/demo.mp4](docs/demo.mp4) (recorded from the running app with an automated Playwright walkthrough).
+**Demo video:** [watch in the browser](https://jaibalaji-e.github.io/OneDesk/docs/demo.mp4) (file: [docs/demo.mp4](docs/demo.mp4); recorded from the running app with an automated Playwright walkthrough).
 
 ## AI development experience
 
