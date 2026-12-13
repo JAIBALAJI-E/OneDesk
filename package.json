@@ -11,7 +11,9 @@
     "test": "npm --prefix server test && npm --prefix client test",
     "test:server": "npm --prefix server test",
     "test:client": "npm --prefix client test",
-    "build": "npm --prefix client run build"
+    "build": "npm --prefix client run build",
+    "render-build": "npm --prefix server ci --include=dev && npm --prefix client ci --include=dev && npm run build",
+    "start:hosted": "npm --prefix server run demo"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
