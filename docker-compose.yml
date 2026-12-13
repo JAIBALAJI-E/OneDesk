@@ -1,0 +1,14 @@
+# Optional: a local MongoDB if you don't have one installed.
+#   docker compose up -d
+# Then use MONGO_URI=mongodb://127.0.0.1:27017/onedesk in server/.env
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - onedesk-data:/data/db
+
+volumes:
+  onedesk-data:
