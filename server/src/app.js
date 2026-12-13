@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -19,6 +20,7 @@ const dashboardRoutes = require('./modules/dashboard/dashboard.routes');
  */
 function createApp() {
   const app = express();
+  if (env.trustProxy) app.set('trust proxy', env.trustProxy);
 
   app.use(helmet());
   app.use(express.json({ limit: '100kb' }));
@@ -40,6 +42,14 @@ function createApp() {
   app.use('/api/groups', expenseRoutes);
   app.use('/api/study', studyRoutes);
   app.use('/api/snippets', snippetRoutes);
+
+  // Single-URL hosting: serve the React build and let React Router handle
+  // every non-API path (deep links like /study or /p/<username> work on refresh).
+  if (env.serveClient) {
+    const dist = path.resolve(__dirname, '../../client/dist');
+    app.use(express.static(dist));
+    app.get(/^\/(?!api(\/|$)).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  }
 
   app.use(notFound);
   app.use(errorHandler);
