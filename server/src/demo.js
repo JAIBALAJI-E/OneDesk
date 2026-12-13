@@ -22,8 +22,8 @@ async function startDemo() {
     console.log('Starting an in-memory MongoDB for the demo (first run downloads it, please wait)...');
     // eslint-disable-next-line global-require
     const { MongoMemoryServer } = require('mongodb-memory-server');
-    // A small WiredTiger cache keeps memory low enough for free hosting tiers.
-    memoryServer = await MongoMemoryServer.create({ instance: { args: ['--wiredTigerCacheSizeGB', '0.1'] } });
+    // The smallest WiredTiger cache MongoDB accepts (0.25 GB) keeps memory low on free hosting tiers.
+    memoryServer = await MongoMemoryServer.create({ instance: { args: ['--wiredTigerCacheSizeGB', '0.25'] } });
     uri = memoryServer.getUri('onedesk-demo');
   }
 
