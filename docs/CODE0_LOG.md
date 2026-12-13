@@ -4,14 +4,19 @@ Four real activities with the **Code0 (CodeZero)** VS Code extension on this rep
 
 > **Transparency:** I also used **Claude** (Anthropic) during this project (see the README's AI section). For these Code0 activities I ran Code0 myself in VS Code. Some of the cross-checks of Code0's output were done together with Claude, and those are marked *(with Claude)* below.
 
-**Setup:** installed the extension, opened `D:\SDE Intern\onedesk`, and signed in to CodeZero. The chat first failed because its default AI provider is **GitHub Copilot**, which wasn't installed ([screenshot](code0/2-provider-error.png)). I switched the provider to **OpenRouter (free tier)**. Free models are often busy, so Code0 switched models automatically during the session (Gemma 4 31B → Flint 1.1 → Nemotron 3.5 Super VL → Nemotron 3.5 Lightning). Answers were consistent across them, but it's a reason to keep checking everything.
+**Setup:** installed the extension, opened `D:\SDE Intern\onedesk`, and signed in to CodeZero. The chat first failed because its default AI provider is **GitHub Copilot**, which wasn't installed (screenshot below). I switched the provider to **OpenRouter (free tier)**. Free models are often busy, so Code0 switched models automatically during the session (Gemma 4 31B → Flint 1.1 → Nemotron 3.5 Super VL → Nemotron 3.5 Lightning). Answers were consistent across them, but it's a reason to keep checking everything.
+
+<img src="code0/2-provider-error.png" width="700" alt="Code0 chat failing because the default provider, GitHub Copilot, was not installed">
 
 ---
 
 ## 1. Checking the commit history with Code0's Git Tree
 
 - **Goal:** confirm my local repo and GitHub were in sync after merging two commits made on GitHub (the CI workflow and `.vscode/extensions.json`).
-- **What Code0 showed:** the Git Tree view with all 5 commits, the `main` and `origin/main` branches at the same commit, and the two GitHub-side commits joining in through *"Merge branch 'origin/main'"* ([screenshot](code0/1-git-tree.png)).
+- **What Code0 showed:** the Git Tree view with all 5 commits, the `main` and `origin/main` branches at the same commit, and the two GitHub-side commits joining in through *"Merge branch 'origin/main'"*:
+
+  <img src="code0/1-git-tree.png" width="700" alt="Code0 Git Tree view showing main and origin/main at the merge commit">
+
 - **What I verified:** the hashes match GitHub's commit list (`8c462ab` merge, `6ef2f88`, `aabe923`, `b8da9eb`, `9a39a48`), and the Changes panel shows no uncommitted work.
 - **Outcome:** confirmed the merge was clean before continuing.
 
@@ -35,8 +40,14 @@ Four real activities with the **Code0 (CodeZero)** VS Code extension on this rep
 - **Prompt:** *"Write one new Jest test for splitEqually in server/src/modules/expenses/splits.js that checks splitting 100 paise between 3 people gives 34, 33, 33."*
 - **What Code0 did:**
   - read `package.json` and the existing test file, then proposed an 8-line edit inside the existing `describe('splitEqually')` block;
-  - asked for approval before writing ([screenshot](code0/3-test-diff-approval.png));
-  - ran the tests. The first run failed (exit 255) because `node_modules` wasn't installed; it retried with a temporary copy of Jest and reported **21 passed** ([screenshot](code0/4-test-result.png)).
+  - asked for approval before writing:
+
+    <img src="code0/3-test-diff-approval.png" width="700" alt="Code0 showing the proposed test diff and asking for approval">
+
+  - ran the tests. The first run failed (exit 255) because `node_modules` wasn't installed; it retried with a temporary copy of Jest and reported **21 passed**:
+
+    <img src="code0/4-test-result.png" width="700" alt="Code0 terminal output: 21 tests passed">
+
 - **What was verified:**
   - ✅ I read the diff before clicking **Allow**: the test sits in the right `describe` block, follows the file's style, and only adds lines.
   - ✅ Re-ran the unit tests *(with Claude, in a copy of the repo)*: **61/61 passed** at that point.
