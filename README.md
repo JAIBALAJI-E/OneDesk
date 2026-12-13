@@ -8,6 +8,8 @@ Student life is spread across too many places. Deadlines sit in WhatsApp, trip e
 
 ▶ **[Watch the full demo video (1 min, plays in the browser)](https://jaibalaji-e.github.io/OneDesk/docs/demo.mp4)**: login, dashboard, study planner, splitting and settling an expense, snippet vault, portfolio and the generated resume.
 
+🌐 **Live app: [onedesk-sdh7.onrender.com](https://onedesk-sdh7.onrender.com)**. Log in with `demo@onedesk.dev` / `demo1234`. It runs on Render's free tier, so the first visit after a quiet period can take about a minute to wake up, and the demo data resets when the service restarts.
+
 **Try it in one step:** with only Node.js installed, run `npm run install:all && npm run demo` (or double-click `setup-and-run.bat` on Windows). It starts a temporary in-memory MongoDB with demo data, so there's nothing else to install.
 
 ---
