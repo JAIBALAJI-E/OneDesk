@@ -4,7 +4,11 @@
 
 Student life is spread across too many places. Deadlines sit in WhatsApp, trip expenses in someone's notes app, useful commands in browser history, and the resume drifts out of sync with the portfolio site. OneDesk puts the four things I actually use into one app with a dashboard that shows what needs attention today.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![OneDesk demo](docs/demo.gif)
+
+▶ **[Watch the full demo video (1 min, MP4)](docs/demo.mp4)**: login, dashboard, study planner, splitting and settling an expense, snippet vault, portfolio and the generated resume.
+
+**Try it in one step:** with only Node.js installed, run `npm run install:all && npm run demo` (or double-click `setup-and-run.bat` on Windows). It starts a temporary in-memory MongoDB with demo data, so there's nothing else to install.
 
 ---
 
@@ -82,6 +86,7 @@ onedesk/
 │   │   └── dashboard/        combines each module's summary
 │   ├── app.js                Express app factory (imported by tests)
 │   ├── server.js             connect + listen + graceful shutdown
+│   ├── demo.js               zero-install demo: in-memory MongoDB + seed + API
 │   └── seed.js               demo data for every module
 ├── server/tests/
 │   ├── unit/                 money logic (incl. randomized property tests), validators, models, errors, HTTP
@@ -159,6 +164,16 @@ Edit `server/.env`:
 
 ## Running the application
 
+**Quickest (no MongoDB install):**
+
+```bash
+npm run demo    # in-memory MongoDB + demo data + API + React; data resets when stopped
+```
+
+On Windows you can also double-click **`setup-and-run.bat`**. It installs everything and uses your local MongoDB if one is installed, or demo mode if not.
+
+**With your own MongoDB (data persists):**
+
 ```bash
 npm run seed    # optional demo data → log in as demo@onedesk.dev / demo1234
 npm run dev     # API on :5000 + React on :5173
@@ -213,7 +228,7 @@ Bugs found during development and how each was fixed: **[docs/DEVELOPMENT_LOG.md
 
 More: [expenses list](docs/screenshots/expenses.png) · [settle confirmation](docs/screenshots/settle-confirm.png) · [portfolio profile](docs/screenshots/portfolio-profile.png) · [register validation](docs/screenshots/register-validation.png)
 
-<!-- Demo video: add a link to a 1-2 minute walkthrough (Loom / unlisted YouTube) -->
+**Demo video:** [docs/demo.mp4](docs/demo.mp4) (recorded from the running app with an automated Playwright walkthrough).
 
 ## AI development experience (Code0)
 

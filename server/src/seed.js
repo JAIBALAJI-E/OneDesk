@@ -1,7 +1,8 @@
 /* eslint-disable no-console */
 /**
  * Demo data for every module.
- *   npm run seed
+ *   npm run seed        -> loads it into MONGO_URI
+ *   npm run demo        -> (see demo.js) uses it with a throwaway in-memory MongoDB
  * Login: demo@onedesk.dev / demo1234   (public portfolio: /api/public/portfolio/jaibalaji)
  */
 const env = require('./config/env');
@@ -21,9 +22,8 @@ const day = (offset) => {
 };
 const month = (y, m) => new Date(Date.UTC(y, m - 1, 1));
 
-async function seed() {
-  await connectDB(env.mongoUri);
-
+/** Inserts the demo user and data. Expects an open Mongoose connection. */
+async function seedDemoData() {
   const old = await User.findOne({ email: 'demo@onedesk.dev' });
   if (old) {
     const user = old._id;
@@ -154,11 +154,18 @@ async function seed() {
 
   console.log('Seeded demo data. Login: demo@onedesk.dev / demo1234');
   console.log('Public portfolio: GET /api/public/portfolio/jaibalaji');
-  await disconnectDB();
 }
 
-seed().catch(async (err) => {
-  console.error(err);
-  await disconnectDB();
-  process.exit(1);
-});
+module.exports = { seedDemoData };
+
+// Run directly: `node src/seed.js` / `npm run seed`
+if (require.main === module) {
+  connectDB(env.mongoUri)
+    .then(seedDemoData)
+    .then(disconnectDB)
+    .catch(async (err) => {
+      console.error(err);
+      await disconnectDB();
+      process.exit(1);
+    });
+}

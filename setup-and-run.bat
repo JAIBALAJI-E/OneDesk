@@ -1,6 +1,7 @@
 @echo off
 REM OneDesk: one-click setup for Windows. Double-click this file.
-REM Needs Node.js 18+ and MongoDB running locally (or MONGO_URI in server\.env pointing at Atlas).
+REM Needs only Node.js 18+. If MongoDB isn't installed, it runs in demo mode
+REM with a temporary in-memory database (data resets when you close it).
 setlocal
 cd /d "%~dp0"
 
@@ -9,16 +10,6 @@ if errorlevel 1 (
   echo [x] Node.js was not found. Install the LTS version from https://nodejs.org and run this again.
   pause
   exit /b 1
-)
-
-REM Move the two config files that couldn't be written remotely (only if they're still waiting).
-if exist "..\onedesk-extras\ci.yml" (
-  if not exist ".github\workflows" mkdir ".github\workflows"
-  move /Y "..\onedesk-extras\ci.yml" ".github\workflows\ci.yml" >nul
-)
-if exist "..\onedesk-extras\extensions.json" (
-  if not exist ".vscode" mkdir ".vscode"
-  move /Y "..\onedesk-extras\extensions.json" ".vscode\extensions.json" >nul
 )
 
 REM Create server\.env with a random JWT secret on first run.
@@ -30,19 +21,26 @@ if not exist "server\.env" (
 echo [*] Installing dependencies (first run takes a few minutes) ...
 call npm run install:all || goto :fail
 
-echo [*] Loading demo data into MongoDB ...
-call npm run seed
-if errorlevel 1 (
-  echo [x] Could not reach MongoDB. Start MongoDB locally, or put an Atlas connection string in server\.env as MONGO_URI, then run this again.
-  pause
-  exit /b 1
-)
+REM Use a real database if MongoDB is installed as a service or an Atlas URI is configured.
+set "USE_REAL_DB="
+sc query MongoDB >nul 2>nul && set "USE_REAL_DB=1"
+findstr /c:"mongodb+srv://" "server\.env" >nul 2>nul && set "USE_REAL_DB=1"
 
-echo.
-echo [*] Starting OneDesk at http://localhost:5173   (login: demo@onedesk.dev / demo1234)
-echo     Press Ctrl+C in this window to stop.
-start "" http://localhost:5173
-call npm run dev
+start "" cmd /c "timeout /t 40 >nul && start http://localhost:5173"
+
+if defined USE_REAL_DB (
+  echo [*] MongoDB found. Loading demo data ...
+  call npm run seed || goto :fail
+  echo [*] Starting OneDesk at http://localhost:5173   (login: demo@onedesk.dev / demo1234^)
+  echo     Press Ctrl+C in this window to stop.
+  call npm run dev
+) else (
+  echo [*] MongoDB not installed - starting DEMO MODE with an in-memory database.
+  echo     The first run downloads a temporary MongoDB (~100 MB^). Data resets when you stop it.
+  echo [*] OneDesk will open at http://localhost:5173   (login: demo@onedesk.dev / demo1234^)
+  echo     Press Ctrl+C in this window to stop.
+  call npm run demo
+)
 goto :eof
 
 :fail
