@@ -13,6 +13,10 @@ const env = {
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  // Hosting: serve the built React app (client/dist) from Express, so the whole
+  // app runs on one URL, and trust N reverse-proxy hops (e.g. Render) for client IPs.
+  serveClient: process.env.SERVE_CLIENT === 'true',
+  trustProxy: Number(process.env.TRUST_PROXY) || 0,
 };
 
 env.isProduction = env.nodeEnv === 'production';
